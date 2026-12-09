@@ -88,3 +88,27 @@ code {
   border-radius: 3px;
   font-size: 0.9em;
 }
+
+/* Sprachwahl oben rechts */
+header { position: relative; }
+.lang-switch {
+  position: absolute;
+  top: 0.2rem;
+  right: 0;
+  font-size: 0.85rem;
+}
+.lang-switch a { color: var(--color-muted); text-decoration: none; margin-left: 0.6rem; }
+.lang-switch a[aria-current] { color: var(--color-accent); font-weight: 600; }
+.placeholder { background: #fff3cd; padding: 0 0.3rem; }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #151515;
+    --color-fg: #e8e8e8;
+    --color-muted: #aaa;
+    --color-accent: #e0a35a;
+    --color-border: #333;
+  }
+  code { background: #262626; }
+  .placeholder { background: #5a4a14; }
+}

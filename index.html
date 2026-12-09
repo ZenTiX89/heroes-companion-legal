@@ -3,8 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Heroes III Companion — Support &amp; Kontakt</title>
+  <title>Heroes III Companion - Support und Kontakt</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="alternate" hreflang="en" href="en.html">
+  <script>
+    // Nicht-deutsche Browser landen auf der englischen Seite, außer jemand hat Deutsch gewählt.
+    (function () {
+      var chosen = null;
+      try { chosen = localStorage.getItem('lang'); } catch (e) { /* ohne Speicher */ }
+      var lang = chosen || ((navigator.language || 'de').toLowerCase().indexOf('de') === 0 ? 'de' : 'en');
+      if (lang === 'en') location.replace('en.html');
+    })();
+  </script>
 </head>
 <body>
   <main>
@@ -14,20 +24,32 @@
         <a href="datenschutz.html">Datenschutz</a>
         <a href="impressum.html">Impressum</a>
       </nav>
+      <div class="lang-switch">
+        <a href="index.html" data-lang="de" aria-current="page">Deutsch</a>
+        <a href="en.html" data-lang="en">English</a>
+      </div>
     </header>
 
     <p>
-      Der <strong>Heroes III Companion</strong> ist eine kostenlose, inoffizielle Begleit-App zum Brettspiel <em>Heroes of Might &amp; Magic III: The Board Game</em> von Archon Studio. Sie übernimmt die „Bot"-Steuerung neutraler Einheiten in Kämpfen, damit Spieler-vs.-Neutral-Kämpfe schneller und entspannter ablaufen.
+      Der Heroes III Companion ist eine kostenlose, inoffizielle Begleit-App zum Brettspiel <strong>Heroes of Might &amp; Magic III: The Board Game</strong> von Archon Studio. Sie übernimmt in Kämpfen die neutrale Seite nach den offiziellen Bot-Regeln. Ihr spielt weiter mit echten Würfeln und Karten.
     </p>
+    <ul>
+      <li>Neutraler Kampf mit Original-Kartenbildern, Markern, Feldeffekten, Verlauf und Rückgängig</li>
+      <li>Neuer Kampf: Spieler gegen Spieler, gegen den Bot oder Bot gegen Bot, mit Budget, Markt-Draft oder Zufall</li>
+      <li>Belagerungen, Kreaturenbanken und Seeschlachten</li>
+      <li>Alle Zauber, Fähigkeiten, Artefakte, Statistikkarten, Kriegsmaschinen und Helden-Spezialitäten mit ihren Effekten</li>
+      <li>Tischmodus fürs Tablet und Online-Mehrspieler auf zwei Geräten</li>
+      <li>Karten-Browser, Statistiken und Kampfberichte, auf Deutsch und Englisch</li>
+    </ul>
     <p>
-      Diese App steht in keiner Verbindung zu Archon Studio, Ubisoft oder anderen Rechteinhabern der Marke „Heroes of Might &amp; Magic". Alle genannten Marken- und Produktnamen sind Eigentum ihrer jeweiligen Inhaber.
+      Kostenlos, ohne Werbung, ohne In-App-Käufe, ohne Tracking und ohne Konto. Diese App steht in keiner Verbindung zu Archon Studio, Ubisoft oder anderen Rechteinhabern der Marke „Heroes of Might &amp; Magic“.
     </p>
 
-    <h2>Support &amp; Kontakt</h2>
+    <h2>Support und Kontakt</h2>
     <p>
-      Du hast eine Frage, einen Wunsch oder einen Fehler entdeckt? Schreib mir gern direkt:
+      Einen Fehler gefunden? Am schnellsten geht es direkt in der App: <strong>Einstellungen → Fehler melden</strong> (ganz unten) oder im Kampf über das Zahnrad. Für alles andere schreib mir gern:
     </p>
-    <p style="font-size: 1.1rem; margin: 1.2rem 0;">
+    <p>
       📧 <a href="mailto:tim.zenker@icloud.com">tim.zenker@icloud.com</a>
     </p>
     <p>
@@ -38,17 +60,23 @@
 
     <h3>Werden meine Daten irgendwo hochgeladen?</h3>
     <p>
-      Kampf-Historie und Statistiken bleiben ausschließlich lokal auf deinem Gerät. Nur wenn du den optionalen <em>Online-Multiplayer</em> nutzt, um mit jemandem gemeinsam eine Partie zu spielen, werden Partie-Daten anonym über Firebase synchronisiert — mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.
+      Kämpfe und Statistiken bleiben auf deinem Gerät. Daten gehen nur raus, wenn du selbst den Online-Mehrspieler nutzt oder einen Fehler meldest. Was genau dabei übertragen wird, steht in der <a href="datenschutz.html">Datenschutzerklärung</a>.
     </p>
 
     <h3>Brauche ich ein Benutzerkonto?</h3>
     <p>
-      Nein. Der Heroes III Companion kommt komplett ohne Registrierung und Login aus.
+      Nein. Die App funktioniert ohne Registrierung und Login, und bis auf den Online-Mehrspieler auch ohne Internet.
+    </p>
+
+    <h3>Gibt es die App in weiteren Sprachen?</h3>
+    <p>
+      Bisher auf Deutsch und Englisch. Weitere Sprachen lassen sich schnell ergänzen: Gebraucht werden die Übersetzung einer Textdatei mit rund 770 kurzen Texten, Scans der Karten dieser Sprachausgabe und die Anleitung für die offiziellen Begriffe. Wer helfen möchte, schreibt mir einfach.
     </p>
 
     <footer>
-      © 2026 Tim Zenker · Heroes III Companion · Stand: Juli 2026
+      © 2026 Tim Zenker · Heroes III Companion · Stand: Dezember 2026
     </footer>
   </main>
+  <script src="lang.js"></script>
 </body>
 </html>
